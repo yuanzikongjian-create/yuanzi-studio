@@ -1,4 +1,4 @@
-/* v4.0 首页交互：全屏翻页圆点、侧边抽屉、第 4 幕角色切换、手机菜单（中英共用） */
+/* v4.1 首页交互（含缓动滚动与入场过渡）；v4.0 起：全屏翻页圆点、侧边抽屉、第 4 幕角色切换、手机菜单（中英共用） */
 (function(){
   var EN=document.documentElement.lang==='en';
   var ROOT=EN?'../':'';
@@ -8,16 +8,54 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mqMobile=window.matchMedia('(max-width: 768px)');
   var current=0;
-  var charIdx=0, setChar=function(){};
+  var charIdx=0, setChar=function(){}, charReady=false;
 
+  /* v4.1：自定义 rAF + easeInOutCubic 缓动滚动（约 800ms） */
+  var animId=null, animating=false;
+  function isWin(){ return mqMobile.matches; }
+  function getY(){ return isWin() ? (window.pageYOffset||document.documentElement.scrollTop||0) : snap.scrollTop; }
+  function setY(y){ if(isWin()) window.scrollTo(0,y); else snap.scrollTop=y; }
+  function stopAnim(){ if(animId){ cancelAnimationFrame(animId); animId=null; } animating=false; if(snap) snap.style.scrollSnapType=''; }
+  function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  function animateTo(to){
+    stopAnim();
+    var from=getY(), dist=to-from;
+    if(reduce || Math.abs(dist)<2){ setY(to); return; }
+    var dur=Math.min(1100,Math.max(650,Math.abs(dist)*0.9));
+    if(!isWin() && snap) snap.style.scrollSnapType='none';
+    animating=true;
+    var t0=null;
+    function step(ts){
+      if(t0===null) t0=ts;
+      var p=Math.min(1,(ts-t0)/dur);
+      setY(from+dist*ease(p));
+      if(p<1){ animId=requestAnimationFrame(step); }
+      else { animId=null; animating=false; if(snap) snap.style.scrollSnapType=''; }
+    }
+    animId=requestAnimationFrame(step);
+  }
   function go(i){
     i=Math.max(0,Math.min(acts.length-1,i));
-    if(mqMobile.matches){
-      window.scrollTo({top:acts[i].getBoundingClientRect().top+window.pageYOffset,behavior:reduce?'auto':'smooth'});
-    }else{
-      snap.scrollTo({top:acts[i].offsetTop,behavior:reduce?'auto':'smooth'});
-    }
+    var to = isWin() ? acts[i].getBoundingClientRect().top+window.pageYOffset : acts[i].offsetTop;
+    animateTo(to);
   }
+  /* 用户自己滚动时，立刻交还控制 */
+  ['wheel','touchstart'].forEach(function(ev){
+    window.addEventListener(ev,function(){ if(animating) stopAnim(); },{passive:true});
+    if(snap) snap.addEventListener(ev,function(){ if(animating) stopAnim(); },{passive:true});
+  });
+  window.addEventListener('keydown',function(e){ if(animating && /^(ArrowDown|ArrowUp|PageDown|PageUp|Home|End| )$/.test(e.key)===false) stopAnim(); },{passive:true});
+
+  /* v4.1：每幕进入视口时加 .is-inview（电影感入场） */
+  document.documentElement.classList.add('v41-js');
+  acts[0].classList.add('is-inview');
+  if('IntersectionObserver' in window){
+    var ioIn=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting) en.target.classList.add('is-inview'); else if(en.intersectionRatio<0.08) en.target.classList.remove('is-inview'); });
+    },{root:null,threshold:[0,0.08,0.35]});
+    acts.forEach(function(a){ ioIn.observe(a); });
+  }else{ acts.forEach(function(a){ a.classList.add('is-inview'); }); }
+
   function setCurrent(i){
     current=i;
     dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
@@ -165,11 +203,16 @@
     document.getElementById('dr4-t').textContent=c.n;
     document.getElementById('dr4-bio').textContent=c.bio;
     var s=document.getElementById('dr4-sheet'); s.src=c.sheet; s.alt=c.sheetAlt;
-    if(mqMobile.matches && c.btn.scrollIntoView){ try{ c.btn.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'}); }catch(err){} }
+    /* v4.1：只在角色条内部横向滚动，不再带动整页纵向滚动（修复手机端首次载入被滚到第 4 幕） */
+    if(charReady && mqMobile.matches && list.scrollWidth>list.clientWidth){
+      var lr=list.getBoundingClientRect(), br=c.btn.getBoundingClientRect();
+      var dx=(br.left+br.width/2)-(lr.left+lr.width/2);
+      try{ list.scrollBy({left:dx,behavior:reduce?'auto':'smooth'}); }catch(err){ list.scrollLeft+=dx; }
+    }
   };
   document.getElementById('char-prev').addEventListener('click',function(){ setChar(charIdx-1); });
   document.getElementById('char-next').addEventListener('click',function(){ setChar(charIdx+1); });
-  setChar(0);
+  setChar(0); charReady=true;
 
   window.__v4={go:go,get current(){return current;},get char(){return charIdx;},get drawer(){return openDr?openDr.id:null;},get menu(){return document.body.classList.contains('menu-open');}};
 })();
