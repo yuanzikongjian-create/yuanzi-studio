@@ -4,126 +4,311 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0610">
+<meta name="theme-color" content="#07050c">
+<link rel="icon" href="data:,">
 <title>首页 · 元子空间</title>
-<link rel="stylesheet" href="assets/style.css">
+<meta name="description" content="元子空间：砂拉越作者元子的个人创作工作室。《上帝右手》三部曲，第一部免费阅读。">
+<link rel="stylesheet" href="assets/v4/style.css">
 </head>
-<body class="home-page">
-<header class="site-header">
+<body class="v4">
+<!-- v4.0 首页 -->
+<header class="topbar">
   <a class="brand" href="index.html">元子空间</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="topnav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-txt">菜单</span></button>
   <a class="lang lang-bar" href="en/index.html" lang="en">English</a>
-  <nav id="site-nav" class="site-nav" aria-label="主导航">
-    <ul><li><a href="index.html" aria-current="page">首页</a></li><li><a href="studio/index.html">工作室</a></li><li><a href="originals/index.html">原创 IP</a></li><li><a href="collaborate/index.html">合作</a></li><li><a href="work/index.html">作品集</a></li><li><a href="contact/index.html">联系</a></li></ul>
+  <nav class="topnav" id="topnav" aria-label="主导航">
+    <a href="index.html" aria-current="page">首页</a><a href="studio/index.html">工作室</a><a href="originals/index.html">原创 IP</a><a href="collaborate/index.html">合作</a><a href="work/index.html">作品集</a><a href="contact/index.html">联系</a>
     <a class="lang" href="en/index.html" lang="en">English</a>
   </nav>
 </header>
-<main>
 
-<!-- 首页主视觉：右手终图（桌面 16:9 横版；窄屏/竖屏用 9:16 竖版），见 README -->
-<section class="hero">
-  <div class="hero-media">
-    <picture>
+<nav class="dots" aria-label="幕次">
+  <ol>
+    <li><button type="button" data-goto="0" aria-label="第 1 幕 · 右手"><span class="dot"></span><span class="dot-name">右手</span></button></li>
+    <li><button type="button" data-goto="1" aria-label="第 2 幕 · 三部曲"><span class="dot"></span><span class="dot-name">三部曲</span></button></li>
+    <li><button type="button" data-goto="2" aria-label="第 3 幕 · 入谷七试"><span class="dot"></span><span class="dot-name">入谷七试</span></button></li>
+    <li><button type="button" data-goto="3" aria-label="第 4 幕 · 人物"><span class="dot"></span><span class="dot-name">人物</span></button></li>
+    <li><button type="button" data-goto="4" aria-label="第 5 幕 · 工作室"><span class="dot"></span><span class="dot-name">工作室</span></button></li>
+  </ol>
+</nav>
+
+<main class="snap" id="snap">
+
+<!-- ===================== 第 1 幕：右手 ===================== -->
+<section class="act act-hero" id="act1" data-act="0" aria-label="第 1 幕">
+  <div class="bg"><picture>
       <source media="(max-width: 768px), (orientation: portrait)" srcset="assets/img/hero-right-hand-portrait.webp" type="image/webp">
-      <source media="(max-width: 768px), (orientation: portrait)" srcset="assets/img/hero-right-hand-portrait.jpg" type="image/jpeg">
-      <source srcset="assets/img/hero-right-hand.webp" type="image/webp">
-      <img class="hero-img" src="assets/img/hero-right-hand.jpg" alt="AI 辅助制作的配图：暗色雨林中伸出的一只右手，前臂上有发光的螺旋纹" width="1920" height="1080">
-    </picture>
-    <!-- 视差图层：默认隐藏（无 JS / reduced-motion 时只显示上面的合成图）；assets/plx.js 加 class 后才显示。外层 .plx-layer 管滚动位移，内层 picture 管鼠标位移 -->
-    <div class="plx" aria-hidden="true">
-      <div class="plx-layer plx-bg"><picture class="plx-bg-m">
-        <source media="(max-width: 768px), (orientation: portrait)" srcset="assets/img/plx-mobile-bg.webp" type="image/webp">
-        <img src="assets/img/plx-desktop-bg.webp" alt="" width="1920" height="1080" loading="eager" decoding="async">
-      </picture></div>
-      <div class="plx-layer plx-hand"><picture class="plx-hand-m">
-        <source media="(max-width: 768px), (orientation: portrait)" srcset="assets/img/plx-mobile-hand.webp" type="image/webp">
-        <img src="assets/img/plx-desktop-hand.webp" alt="" width="1920" height="1080" loading="eager" decoding="async">
-      </picture></div>
-    </div>
-  </div>
-  <h1 class="tagline"><span class="s"><span class="p">有些知识</span><span class="p">不是学来的。</span></span><span class="s"><span class="p">在婆罗洲，</span><span class="p">它会醒来。</span></span></h1>
-  <div class="hero-text">
+      <img src="assets/img/hero-right-hand.webp" alt="AI 辅助制作的配图：暗色雨林中伸出的一只右手，前臂上有发光的螺旋纹" width="1920" height="1080">
+    </picture></div>
+  <div class="shade shade-left"></div>
+  <div class="copy copy-hero">
+    <h1 class="tagline"><span>有些知识</span><span>不是学来的。</span><span>在婆罗洲，</span><span>它会醒来。</span></h1>
     <p class="hero-title">《上帝右手》</p>
     <div class="btns">
       <a class="btn btn-solid" href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">免费读第一部</a>
       <a class="btn btn-line" href="collaborate/index.html">商务合作</a>
+      <button class="more" type="button" data-drawer="dr1" aria-controls="dr1" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>展开详情</button>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>向下</span><i></i></div>
+</section>
+
+<!-- ===================== 第 2 幕：三部曲 ===================== -->
+<section class="act act-world" id="act2" data-act="1" aria-label="第 2 幕">
+  <div class="bg"><img src="assets/img/scenes/p19-canopy.webp" alt="AI 辅助制作的配图：岩石穹顶下的幽深雨林，光束从顶部斜射而下" width="2128" height="912" loading="lazy"></div>
+  <div class="shade shade-left"></div>
+  <div class="copy">
+    <p class="eyebrow">原创 IP · 婆罗洲雨林 · 长篇科幻三部曲</p>
+    <h2 class="act-title"><a href="originals/index.html">《上帝右手》</a></h2>
+    <p class="hook">婆罗洲雨林深处，岩石穹顶下的黑暗谷，阳光只从南侧进来。</p>
+    <div class="btns">
+      <a class="btn btn-solid" href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">免费读第一部</a>
+      <button class="more" type="button" data-drawer="dr2" aria-controls="dr2" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>展开详情</button>
     </div>
   </div>
 </section>
-<section class="block">
-  <article class="ip-card">
-    <div class="cover"><img src="assets/img/hero-right-hand-portrait.webp" alt="暗色雨林中伸出的一只右手" width="941" height="1672"></div>
-    <div>
-      <h2><a href="originals/index.html">《上帝右手》</a></h2>
-      <p class="muted">婆罗洲雨林 · 长篇科幻三部曲</p>
-      <ul class="tags"><li>三部已完稿</li><li>第一部免费阅读</li><li>第二、三部未公开</li><li>改编授权开放洽谈</li></ul>
-    </div>
-  </article>
-</section>
-<section class="block trial-feature" aria-label="互动游戏：入谷七试">
-  <div class="trial-feature-card">
+
+<!-- ===================== 第 3 幕：入谷七试与黑暗谷四族 ===================== -->
+<section class="act act-trials" id="act3" data-act="2" aria-label="第 3 幕">
+  <div class="bg"><img src="assets/img/scenes/p27-valley.webp" alt="AI 辅助制作的配图：幽暗的圆形谷地，岩壁上层层亮着灯火" width="1728" height="1152" loading="lazy"></div>
+  <div class="shade shade-left"></div>
+  <div class="copy">
     <p class="eyebrow">互动体验 · 黑暗谷四族</p>
-    <h2>《入谷七试》</h2>
-    <p class="muted">七道小试炼，没有对错。你怎么过关，决定黑暗谷四族中哪一族愿意收留你。游戏设定，不是书中情节。</p>
-    <div class="ve-crests" aria-hidden="true"><img src="assets/img/crest/crest-tesi.svg" alt="" width="744" height="744" loading="lazy" decoding="async"><img src="assets/img/crest/crest-lage.svg" alt="" width="744" height="744" loading="lazy" decoding="async"><img src="assets/img/crest/crest-yaonan.svg" alt="" width="744" height="744" loading="lazy" decoding="async"><img src="assets/img/crest/crest-shuoying.svg" alt="" width="744" height="744" loading="lazy" decoding="async"></div>
+    <h2 class="act-title">《入谷七试》</h2>
+    <p class="hook">七道小试炼，没有对错。<br>你怎么过关，决定黑暗谷四族中哪一族愿意<span class="nw">收留你</span>。</p>
+    <ul class="crests" aria-label="黑暗谷四族徽章">
+      <li><img src="assets/img/crest/crest-tesi.svg" alt="" width="744" height="744"><span>特斯</span></li>
+      <li><img src="assets/img/crest/crest-lage.svg" alt="" width="744" height="744"><span>喇葛</span></li>
+      <li><img src="assets/img/crest/crest-yaonan.svg" alt="" width="744" height="744"><span>瑶南</span></li>
+      <li><img src="assets/img/crest/crest-shuoying.svg" alt="" width="744" height="744"><span>朔影</span></li>
+    </ul>
     <div class="btns">
       <a class="btn btn-solid" href="rugu-qishi/" target="_blank" rel="noopener noreferrer">进入《入谷七试》</a>
       <a class="btn btn-line" href="originals/dark-valley/index.html">认识黑暗谷四族</a>
+      <button class="more" type="button" data-drawer="dr3" aria-controls="dr3" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>展开详情</button>
     </div>
   </div>
 </section>
-<section class="block related">
-  <h2>游戏与预告</h2>
+
+<!-- ===================== 第 4 幕：人物 ===================== -->
+<section class="act act-chars" id="act4" data-act="3" aria-label="第 4 幕">
+  <div class="char-bgs" aria-hidden="true"></div>
+  <div class="char-fgs"></div>
+  <div class="shade shade-left shade-chars"></div>
+  <div class="copy copy-chars">
+    <p class="eyebrow">公开角色 · <span id="char-idx">01</span> / 07</p>
+    <h2 class="act-title" id="char-name">野花</h2>
+    <p class="hook" id="char-hook">被放逐的特斯神将，曾在燃烧的吊桥上救下数千人。</p>
+    <div class="btns">
+      <button class="more" type="button" data-drawer="dr4" aria-controls="dr4" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>展开详情</button>
+    </div>
+  </div>
+  <div class="char-switch" role="group" aria-label="切换角色">
+    <button class="cs-arrow" type="button" id="char-prev" aria-label="上一位">‹</button>
+    <ol class="cs-list" id="char-list"></ol>
+    <button class="cs-arrow" type="button" id="char-next" aria-label="下一位">›</button>
+  </div>
+</section>
+
+<!-- ===================== 第 5 幕：工作室、合作与联系 ===================== -->
+<section class="act act-studio" id="act5" data-act="4" aria-label="第 5 幕">
+  <div class="triptych" aria-hidden="true">
+    <div class="tp"><img src="assets/img/doors/door_studio_desk.webp" alt="" width="941" height="1672" loading="lazy"></div>
+    <div class="tp"><img src="assets/img/doors/door_originals_pillar.webp" alt="" width="941" height="1672" loading="lazy"></div>
+    <div class="tp"><img src="assets/img/doors/door_collaborate_hands.webp" alt="" width="941" height="1672" loading="lazy"></div>
+  </div>
+  <div class="shade shade-studio"></div>
+  <div class="copy copy-studio">
+    <p class="eyebrow">元子空间 · 工作室</p>
+    <p class="studio-line"><a href="studio/index.html">一个砂拉越作者的个人<span class="nw">工作室</span>。三部长篇已经写完，下一步，是让它们被看见。</a></p>
+    <div class="btns">
+      <a class="btn btn-line" href="studio/index.html">工作室</a>
+      <a class="btn btn-line" href="collaborate/index.html">合作</a>
+      <a class="btn btn-line" href="contact/index.html">联系</a>
+      <button class="more" type="button" data-drawer="dr5" aria-controls="dr5" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>展开详情</button>
+    </div>
+  </div>
+  <footer class="act-foot">
+    <span>© 2026 元子空间</span>
+    <a href="originals/index.html">原创 IP</a>
+    <a href="work/index.html">作品集</a>
+    <a href="en/index.html" lang="en">English</a>
+  </footer>
+</section>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ===================== 抽屉 1：快速导览 ===================== -->
+<aside class="drawer" id="dr1" role="dialog" aria-modal="true" aria-labelledby="dr1-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="关闭">×</button>
+  <p class="eyebrow">首页导览</p>
+  <h2 id="dr1-t">元子空间</h2>
+  <p class="dr-lead">五个画面，依次往下：</p>
+  <ol class="dr-acts">
+    <li><button type="button" data-goto="0" data-close-drawer><span>01</span>右手</button></li>
+    <li><button type="button" data-goto="1" data-close-drawer><span>02</span>《上帝右手》三部曲</button></li>
+    <li><button type="button" data-goto="2" data-close-drawer><span>03</span>《入谷七试》与黑暗谷四族</button></li>
+    <li><button type="button" data-goto="3" data-close-drawer><span>04</span>公开角色</button></li>
+    <li><button type="button" data-goto="4" data-close-drawer><span>05</span>工作室、合作与联系</button></li>
+  </ol>
+  <ul class="tags"><li>三部已完稿</li><li>第一部免费阅读</li><li>第二、三部未公开</li><li>改编授权开放洽谈</li></ul>
+  <div class="btns"><a class="btn btn-solid" href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">免费读第一部</a><a class="btn btn-line" href="originals/index.html">原创 IP</a></div>
+</aside>
+
+<!-- ===================== 抽屉 2：三部曲 ===================== -->
+<aside class="drawer" id="dr2" role="dialog" aria-modal="true" aria-labelledby="dr2-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="关闭">×</button>
+  <p class="eyebrow">原创 IP</p>
+  <p class="dr-sub muted">工作室自有的原创项目。这里放的是作品本身：它是什么、写到了哪里、现在能读到什么。</p>
+  <h2 id="dr2-t">《上帝右手》</h2>
+  <p class="dr-lead">一部从婆罗洲雨林出发的长篇科幻三部曲，写生命的左右之别、人类认知的边界，以及理解彼此要付出的代价。</p>
+  <ul class="tags"><li>三部已完稿</li><li>第一部免费阅读</li><li>第二、三部未公开</li><li>改编授权开放洽谈</li></ul>
+  <dl class="spec">
+    <dt>第一部</dt><dd>《上帝右手》</dd>
+    <dt>第二部</dt><dd>《手性契约》</dd>
+    <dt>第三部</dt><dd>《伊甸左手》</dd>
+    <dt>作者</dt><dd>元子</dd>
+    <dt>完成状态</dt><dd>三部均已完稿</dd>
+    <dt>阅读方式</dt><dd>第一部在作者博客「元子空间」免费阅读；第二、三部暂未公开</dd>
+    <dt>篇幅</dt><dd>三部，共 75 章，约 40 万字（中文）</dd>
+    <dt>语言</dt><dd>中文原著；英文译本：英文版即将推出</dd>
+    <dt>受众</dt><dd>成年读者；喜欢科幻、思想性小说与婆罗洲题材的读者</dd>
+    <dt>可改编方向</dt><dd>漫画｜动画｜影视短片｜有声书 <span class="muted">（意向标签，非承诺）</span></dd>
+    <dt>配图政策</dt><dd>小说文字为作者原创。角色与场景图像由 AI 辅助制作。</dd>
+  </dl>
+  <h3>公开角色</h3>
+  <dl class="spec spec-chars">
+    <dt>野花</dt><dd>被放逐的特斯神将，曾在燃烧的吊桥上救下数千人。她能感知别人的情绪，却不能替任何人作出选择。</dd>
+    <dt>言明</dt><dd>来自古晋的年轻人，普勒的前学生，擅长辨识古文字。他在谷里听懂了陌生的语言，却渐渐失去了家乡话。</dd>
+    <dt>阿利斯泰尔·普勒</dt><dd>考古学教授，为亡父留下的一个问题走进雨林：上帝，是不是右撇子？</dd>
+    <dt>西门</dt><dd>三十九岁的伊班族前空军运输机飞行员。在谷里，他第一次尝到被承认的滋味，也开始为力量付出代价。</dd>
+    <dt>泽恩</dt><dd>喇葛之王。曾为救病危的儿女悬身断崖，如今要用一场战争终结四族的分裂。</dd>
+    <dt>艾鲁</dt><dd>瑶南族长，以精神织成的网络统御全军，也承受每一名战士的死亡。</dd>
+    <dt>岚姬</dt><dd>朔影族长，天生失明，以空间与电磁的感知认识世界。</dd>
+  </dl>
+  <h3>故事简介</h3>
+  <div class="prose">
+    <p>一个人，能死多少次？</p>
+    <p>婆罗洲雨林深处，岩石穹顶下的黑暗谷，阳光只从南侧进来。这里的四个部族，各自把文明推向了身体与意识的深处：瑶南人心灵相通，族长艾鲁以精神之网统御全军，每倒下一名战士，他便承受一次临死的痛楚；朔影人以空间计算与电磁感知辨认世界，天生失明的族长也能"看见"眼前的人；喇葛人与灵兽结成"二心一魂"，失去兽，便可能失去半个自己；特斯人精细控制身体，直接读出他人的情绪与意图。</p>
+    <p>他们拥有外人梦寐以求的天赋，却仍不能停止彼此杀戮。</p>
+    <p>考古教授普勒带着学生言明、飞行员西门闯进山谷，为了亡父留下的一个问题：上帝，是不是右撇子？</p>
+    <p>变化先于答案到来。言明听懂了陌生的语言，却失去了家乡话；世界在他眼前化成角度与概率，情感一层层被剥离。西门伤口愈合、力量暴涨，那具身体却在加速耗尽他的生命。喇葛之王泽恩把四族推向同一个决战之日，儿女一个个离他远去。被放逐的特斯神将野花要人们彼此理解，而另一条路，要人们先向刀锋低头。</p>
+    <p>当外界的枪声闯进山谷，有人活得更强，有人看得更清，也有人正在失去原来的自己。</p>
+  </div>
+  <h3>视觉氛围</h3>
+  <p class="prose-p">雾、穹顶下的冷光、雨夜的河、草海与林海；墨蓝、炭灰、雾蓝、银灰与苔绿，偶有一点暗金。不是明亮的丛林冒险，而是一个安静、幽深、让人想再往里走一步的世界。</p>
+  <div class="btns"><a class="btn btn-solid" href="originals/index.html">进入原创 IP</a><a class="btn btn-line" href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">读第一部</a><a class="btn btn-line" href="collaborate/index.html">谈合作</a></div>
+</aside>
+
+<!-- ===================== 抽屉 3：入谷七试与黑暗谷四族 ===================== -->
+<aside class="drawer" id="dr3" role="dialog" aria-modal="true" aria-labelledby="dr3-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="关闭">×</button>
+  <p class="eyebrow">互动体验 · 黑暗谷四族</p>
+  <h2 id="dr3-t">《入谷七试》</h2>
+  <p class="dr-lead">七道小试炼，没有对错。你怎么过关，决定黑暗谷四族中哪一族愿意收留你。游戏设定，不是书中情节。</p>
+  <div class="btns"><a class="btn btn-solid" href="rugu-qishi/" target="_blank" rel="noopener noreferrer">进入《入谷七试》</a></div>
+  <h3>黑暗谷 · 四族</h3>
+  <p class="prose-p">特斯、喇葛、瑶南、朔影：四个部族，各自的信念与特征，以及四族之间的相克环。</p>
+  <ul class="crests crests-sm" aria-hidden="true">
+    <li><img src="assets/img/crest/crest-tesi.svg" alt=""><span>特斯</span></li>
+    <li><img src="assets/img/crest/crest-lage.svg" alt=""><span>喇葛</span></li>
+    <li><img src="assets/img/crest/crest-yaonan.svg" alt=""><span>瑶南</span></li>
+    <li><img src="assets/img/crest/crest-shuoying.svg" alt=""><span>朔影</span></li>
+  </ul>
+  <div class="btns"><a class="btn btn-line" href="originals/dark-valley/index.html">走进黑暗谷</a></div>
+  <h3>相关 · 游戏与预告</h3>
   <p class="muted">试玩与预告片（新窗口打开）</p>
-  <ul class="related-links">
+  <ul class="links">
     <li><a href="https://yuanzikongjian-create.github.io/the-right-handed-god/" target="_blank" rel="noopener noreferrer">卡牌游戏《瑟兰试炼》</a></li>
     <li><a href="https://yuanzikongjian-create.github.io/yuanzi-studio/rugu-qishi/" target="_blank" rel="noopener noreferrer">互动游戏《入谷七试》</a></li>
     <li><a href="https://yuanzikongjian-create.github.io/the-right-handed-god/hub.html" target="_blank" rel="noopener noreferrer">游戏总页</a></li>
     <li><a href="https://yuanzikongjian-create.github.io/the-right-handed-god/media/trailer_zh.mp4" target="_blank" rel="noopener noreferrer">中文预告片</a></li>
   </ul>
-</section>
-<section class="block center">
-  <p class="big"><a href="studio/index.html">一个砂拉越作者的个人工作室。三部长篇已经写完，下一步，是让它们被看见。</a></p>
-</section>
-<section class="block center">
-  <a class="chips" href="collaborate/index.html"><span>改编与联合开发</span><span>出版与发行</span><span>角色形象合作</span><span>产业节与提案</span></a>
-</section>
-<section class="block doors" aria-label="从这里进入">
-  <p class="eyebrow">从这里进入</p>
-  <div class="door-row"><a class="door door-studio" href="studio/index.html"><picture><source type="image/webp" srcset="assets/img/doors/door_studio_desk.webp"><img src="assets/img/doors/door_studio_desk.jpg" alt="AI 辅助制作的配图：暗调书桌上，台灯下的摄影机、胶片盘与手稿" width="941" height="1672" loading="lazy" decoding="async"></picture><span class="door-t">工作室</span><span class="door-s">在古晋的个人创作工作室</span></a><a class="door door-orig" href="originals/index.html"><picture><source type="image/webp" srcset="assets/img/doors/door_originals_pillar.webp"><img src="assets/img/doors/door_originals_pillar.jpg" alt="AI 辅助制作的配图：雨雾中，一个小小的人影站在巨大的苔藓石柱脚下" width="941" height="1672" loading="lazy" decoding="async"></picture><span class="door-t">原创 IP</span><span class="door-s">《上帝右手》三部曲</span></a><a class="door door-collab" href="collaborate/index.html"><picture><source type="image/webp" srcset="assets/img/doors/door_collaborate_hands.webp"><img src="assets/img/doors/door_collaborate_hands.jpg" alt="AI 辅助制作的配图：两只手隔着发光的门槛，即将相触" width="941" height="1672" loading="lazy" decoding="async"></picture><span class="door-t">合作</span><span class="door-s">改编、出版与角色形象合作</span></a></div>
-</section>
-<section class="block contact-strip">
-  <p>来信请简单说明你的意向和机构名称（个人创作者写你的公开账号即可）。</p>
-  <p><a href="mailto:yuanzikongjian@gmail.com">yuanzikongjian@gmail.com</a></p>
-</section>
-<nav class="pager" aria-label="页面翻页"><span></span><a class="pg-next" href="studio/index.html"><span class="pg-k">下一页 →</span><span class="pg-t">工作室</span></a></nav>
-</main>
-<footer class="site-footer">
-  <ul class="foot-nav"><li><a href="index.html" aria-current="page">首页</a></li><li><a href="studio/index.html">工作室</a></li><li><a href="originals/index.html">原创 IP</a></li><li><a href="collaborate/index.html">合作</a></li><li><a href="work/index.html">作品集</a></li><li><a href="contact/index.html">联系</a></li></ul>
-  <p><a class="lang" href="en/index.html" lang="en">English</a></p>
-  <p class="small">© 2026 元子空间</p>
-</footer>
-<script src="assets/reveal.js"></script>
-<script src="assets/geo.js"></script>
-<script src="assets/nav.js"></script>
-<script src="assets/plx.js"></script>
+</aside>
+
+<!-- ===================== 抽屉 4：当前角色 ===================== -->
+<aside class="drawer" id="dr4" role="dialog" aria-modal="true" aria-labelledby="dr4-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="关闭">×</button>
+  <p class="eyebrow">公开角色</p>
+  <h2 id="dr4-t">野花</h2>
+  <p class="dr-lead" id="dr4-bio"></p>
+  <figure class="dr-sheet"><img id="dr4-sheet" src="assets/img/chars/yehua.webp" alt="" width="800" height="1200"></figure>
+  <div class="btns"><a class="btn btn-solid" href="originals/index.html">原创 IP · 公开角色</a></div>
+</aside>
+
+<!-- ===================== 抽屉 5：工作室、合作与联系 ===================== -->
+<aside class="drawer" id="dr5" role="dialog" aria-modal="true" aria-labelledby="dr5-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="关闭">×</button>
+  <p class="eyebrow">工作室</p>
+  <h2 id="dr5-t">元子空间</h2>
+  <div class="prose">
+    <p>元子空间是元子的个人创作工作室，在古晋，砂拉越。</p>
+    <p>元子，英文名 Horace Yuan，砂拉越作者。出版过科幻小说《慧军创世纪》；拍过短片《Valentine》，在亚庇国际电影节（KKIFF）开幕首映。</p>
+    <p>后来，他写了一个从婆罗洲雨林开始的故事，一写，就是三部。《上帝右手》三部曲是工作室的第一个原创 IP，三部均已完稿。</p>
+    <p>工作室很小，只做自己相信的故事。我们愿意和懂得这片土地、也懂得讲故事的人，一起想想它还能变成什么样子。</p>
+    <p>小说文字为作者原创。角色与场景图像由 AI 辅助制作。</p>
+  </div>
+  <h3>使命</h3>
+  <p class="prose-p">把在婆罗洲长出来的故事写完、写好，再为它们找到合适的形式，走到更远的读者和观众面前。</p>
+  <h3>愿景</h3>
+  <p class="prose-p">当世界读到婆罗洲，读到的不只是雨林，还有在雨林里思考、相爱、彼此误解又试着理解的人。</p>
+  <h3>品牌介绍 · 从这里进入</h3>
+  <ul class="links">
+    <li><a href="studio/index.html">工作室</a><span class="muted">在古晋的个人创作工作室</span></li>
+    <li><a href="originals/index.html">原创 IP</a><span class="muted">《上帝右手》三部曲</span></li>
+    <li><a href="collaborate/index.html">合作</a><span class="muted">改编、出版与角色形象合作</span></li>
+  </ul>
+  <h3>业务范围</h3>
+  <ul class="plain">
+    <li><b>原创 IP 开发</b>：以长篇小说为根，建立世界观、人物与视觉资料。</li>
+    <li><b>改编与联合开发洽谈</b>：短片、预告、漫画与其他视觉化方向，只谈意向，不作承诺。</li>
+    <li><b>出版与发行洽谈</b>：实体书、电子书与其他发行渠道。</li>
+    <li><b>角色形象与授权意向</b>：角色形象合作；周边与形象授权留待日后洽谈。</li>
+    <li><b>产业节与提案活动</b>：带着作品参加交流与提案。</li>
+  </ul>
+  <h3>合作 · 可以谈什么</h3>
+  <p class="prose-p">《上帝右手》已经写完了。但故事里的人，还没有真正的面孔；那片山谷，也还没有被谁真正看见。</p>
+  <p class="prose-p">如果你也在想这个故事可以变成什么，我们可以先聊聊。</p>
+  <ul class="chips"><li>改编与联合开发</li><li>出版与发行</li><li>角色形象合作</li><li>产业节与提案</li></ul>
+  <ol class="num">
+    <li><b>短片与预告</b>：一起把一个场景、一个人物，先做成能被看见的样子。</li>
+    <li><b>漫画与视觉化</b>：把四族、穹顶与草海，画成可以翻阅的世界。</li>
+    <li><b>出版与发行</b>：让三部曲以合适的形式，找到合适的读者。</li>
+    <li><b>角色形象合作</b>：让其中一个人物，有你的样子。</li>
+    <li><b>周边与授权意向</b>：日后再谈，先留一扇门。</li>
+    <li><b>产业节与提案</b>：在合适的场合，把作品带到更多人面前。</li>
+  </ol>
+  <h3>角色形象合作</h3>
+  <div class="prose">
+    <p>雨林深处，有一个陌生的世界。那里的人有自己的信仰、欲望，也有舍不得的人。她们已经在文字里活过了一遍，现在，我们想让她们走到画面里。</p>
+    <p>不需要你到场拍摄。取得你的同意后，我们以你的样貌为参考，用 AI 制作角色形象。先从一张图开始，在商定的试作与调整范围里，一起看看，她会是什么样子。</p>
+    <p>照片怎样处理、形象用在哪里、用多久、怎样分享与署名，我们都先说清楚，再开始。不用因为喜欢这个故事，就答应任何让你不舒服的事。</p>
+  </div>
+  <h3>我们不做什么</h3>
+  <ul class="plain"><li>不接与本工作室原创 IP 无关的纯代工量产。</li><li>不对尚未确定的权利作出售或承诺。</li><li>不承诺排期。</li></ul>
+  <h3>合作前提</h3>
+  <ul class="plain"><li>第一部保持免费阅读。</li><li>角色与场景图像由 AI 辅助制作。</li><li>任何付费使用、实体商品或改编拍摄，都须另行书面约定。</li></ul>
+  <h3>联系 · 联系入口</h3>
+  <p class="prose-p">来信请简单说明你的意向和机构名称（个人创作者写你的公开账号即可）。</p>
+  <p class="mail"><a href="mailto:yuanzikongjian@gmail.com">yuanzikongjian@gmail.com</a></p>
+  <dl class="spec">
+    <dt>地区</dt><dd>古晋，砂拉越</dd>
+    <dt>社媒</dt><dd class="social"><a href="https://x.com/Horaceyuan" target="_blank" rel="noopener noreferrer">X</a><a href="https://yuanzikongjian.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a><a href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">博客</a></dd>
+    <dt>回复</dt><dd>一周内回复</dd>
+  </dl>
+  <h3>常见问题</h3>
+  <details><summary>小说要付费才能读吗？</summary><p>第一部在作者博客「元子空间」免费阅读。第二、三部已经写完，暂未公开。</p></details>
+  <details><summary>网站上的图是 AI 做的吗？</summary><p>小说文字为作者原创。角色与场景图像由 AI 辅助制作。</p></details>
+  <details><summary>可以使用网站上的角色图吗？</summary><p>未经书面同意，请不要用于商业用途。如有需要，请来信说明，具体安排另行书面约定。</p></details>
+  <details><summary>参与角色形象合作，需要到场拍摄吗？</summary><p>不需要。取得你的同意后，我们以你提供的样貌参考制作形象；照片怎样处理、用在哪里、用多久，开始前都会先说清楚。</p></details>
+  <details><summary>有英文版吗？</summary><p>英文版即将推出</p></details>
+  <details><summary>多久会回复？</summary><p>一周内回复。</p></details>
+  <div class="btns"><a class="btn btn-line" href="studio/index.html">工作室</a><a class="btn btn-line" href="collaborate/index.html">合作</a><a class="btn btn-line" href="contact/index.html">联系</a></div>
+  <p class="copy-right">© 2026 元子空间</p>
+</aside>
+
+<script src="assets/v4/app.js"></script>
 <script data-goatcounter="https://yuanzistudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>
-/* v3.7：首页导航在首屏透明叠加；滚过首屏或手机菜单展开时变为暗色半透明 */
-(function(){
-  var h=document.querySelector('.site-header'), hero=document.querySelector('.hero'), n=document.getElementById('site-nav');
-  if(!h||!hero) return;
-  function upd(){
-    var open=!!(n&&n.classList.contains('open'));
-    var past=hero.getBoundingClientRect().bottom<=h.offsetHeight+8;
-    h.classList.toggle('is-solid', open||past);
-  }
-  window.addEventListener('scroll',upd,{passive:true});
-  document.addEventListener('scroll',upd,{passive:true,capture:true});
-  window.addEventListener('resize',upd);
-  if(n&&window.MutationObserver) new MutationObserver(upd).observe(n,{attributes:true,attributeFilter:['class']});
-  upd();
-})();
-</script>
 </body>
 </html>
