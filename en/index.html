@@ -4,126 +4,310 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0610">
+<meta name="theme-color" content="#07050c">
+<link rel="icon" href="data:,">
 <title>Home · Yuanzi Studio</title>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/v4/style.css">
 </head>
-<body class="home-page">
-<header class="site-header">
-  <a class="brand" href="../en/index.html">Yuanzi Studio</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<body class="v4">
+<!-- v4.0 home -->
+<header class="topbar">
+  <a class="brand" href="index.html">Yuanzi Studio</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="topnav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-txt">Menu</span></button>
   <a class="lang lang-bar" href="../index.html" lang="zh-Hans">中文</a>
-  <nav id="site-nav" class="site-nav" aria-label="Main">
-    <ul><li><a href="../en/index.html" aria-current="page">Home</a></li><li><a href="../en/studio/index.html">Studio</a></li><li><a href="../en/originals/index.html">Originals</a></li><li><a href="../en/collaborate/index.html">Collaborate</a></li><li><a href="../en/work/index.html">Work</a></li><li><a href="../en/contact/index.html">Contact</a></li></ul>
+  <nav class="topnav" id="topnav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a><a href="studio/index.html">Studio</a><a href="originals/index.html">Originals</a><a href="collaborate/index.html">Collaborate</a><a href="work/index.html">Work</a><a href="contact/index.html">Contact</a>
     <a class="lang" href="../index.html" lang="zh-Hans">中文</a>
   </nav>
 </header>
-<main>
 
-<!-- Key visual: final right-hand image (16:9 landscape on desktop; 9:16 portrait on narrow/portrait screens), see README -->
-<section class="hero">
-  <div class="hero-media">
-    <picture>
+<nav class="dots" aria-label="Scenes">
+  <ol>
+    <li><button type="button" data-goto="0" aria-label="Scene 1 · The right hand"><span class="dot"></span><span class="dot-name">The right hand</span></button></li>
+    <li><button type="button" data-goto="1" aria-label="Scene 2 · The trilogy"><span class="dot"></span><span class="dot-name">The trilogy</span></button></li>
+    <li><button type="button" data-goto="2" aria-label="Scene 3 · Seven Trials"><span class="dot"></span><span class="dot-name">Seven Trials</span></button></li>
+    <li><button type="button" data-goto="3" aria-label="Scene 4 · Characters"><span class="dot"></span><span class="dot-name">Characters</span></button></li>
+    <li><button type="button" data-goto="4" aria-label="Scene 5 · Studio"><span class="dot"></span><span class="dot-name">Studio</span></button></li>
+  </ol>
+</nav>
+
+<main class="snap" id="snap">
+
+<!-- ===================== Scene 1: the right hand ===================== -->
+<section class="act act-hero" id="act1" data-act="0" aria-label="Scene 1">
+  <div class="bg"><picture>
       <source media="(max-width: 768px), (orientation: portrait)" srcset="../assets/img/hero-right-hand-portrait.webp" type="image/webp">
-      <source media="(max-width: 768px), (orientation: portrait)" srcset="../assets/img/hero-right-hand-portrait.jpg" type="image/jpeg">
-      <source srcset="../assets/img/hero-right-hand.webp" type="image/webp">
-      <img class="hero-img" src="../assets/img/hero-right-hand.jpg" alt="AI-assisted image: a right hand reaching out of a dark rainforest, a glowing spiral along the forearm" width="1920" height="1080">
-    </picture>
-    <!-- 视差图层：默认隐藏（无 JS / reduced-motion 时只显示上面的合成图）；assets/plx.js 加 class 后才显示。外层 .plx-layer 管滚动位移，内层 picture 管鼠标位移 -->
-    <div class="plx" aria-hidden="true">
-      <div class="plx-layer plx-bg"><picture class="plx-bg-m">
-        <source media="(max-width: 768px), (orientation: portrait)" srcset="../assets/img/plx-mobile-bg.webp" type="image/webp">
-        <img src="../assets/img/plx-desktop-bg.webp" alt="" width="1920" height="1080" loading="eager" decoding="async">
-      </picture></div>
-      <div class="plx-layer plx-hand"><picture class="plx-hand-m">
-        <source media="(max-width: 768px), (orientation: portrait)" srcset="../assets/img/plx-mobile-hand.webp" type="image/webp">
-        <img src="../assets/img/plx-desktop-hand.webp" alt="" width="1920" height="1080" loading="eager" decoding="async">
-      </picture></div>
-    </div>
-  </div>
-  <h1 class="tagline"><span class="s"><span class="p">Some knowledge</span> <span class="p">isn't learned.</span></span> <span class="s"><span class="p">In Borneo,</span> <span class="p">it wakes up.</span></span></h1>
-  <div class="hero-text">
-    <p class="hero-title"><i>The Right-Handed God</i></p>
+      <img src="../assets/img/hero-right-hand.webp" alt="AI-assisted image: a right hand reaching out of a dark rainforest, a glowing spiral along the forearm" width="1920" height="1080">
+    </picture></div>
+  <div class="shade shade-left"></div>
+  <div class="copy copy-hero">
+    <h1 class="tagline"><span>Some knowledge</span> <span>isn't learned.</span> <span>In Borneo,</span> <span>it wakes up.</span></h1>
+    <p class="hero-title">The Right-Handed God</p>
     <div class="btns">
       <a class="btn btn-solid" href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">Read Book One Free</a>
       <a class="btn btn-line" href="collaborate/index.html">Work With Us</a>
+      <button class="more" type="button" data-drawer="dr1" aria-controls="dr1" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>Details</button>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- ===================== Scene 2: the trilogy ===================== -->
+<section class="act act-world" id="act2" data-act="1" aria-label="Scene 2">
+  <div class="bg"><img src="../assets/img/scenes/p19-canopy.webp" alt="AI-assisted image: a deep rainforest beneath a dome of rock, shafts of light slanting down from above" width="2128" height="912" loading="lazy"></div>
+  <div class="shade shade-left"></div>
+  <div class="copy">
+    <p class="eyebrow">Original IP · Borneo rainforest · science-fiction trilogy</p>
+    <h2 class="act-title"><a href="originals/index.html">The Right-Handed God</a></h2>
+    <p class="hook">Deep in the Borneo rainforest, under a vast dome of rock, lies the Dark Valley, where sunlight enters only from the south.</p>
+    <div class="btns">
+      <a class="btn btn-solid" href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">Read Book One Free</a>
+      <button class="more" type="button" data-drawer="dr2" aria-controls="dr2" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>Details</button>
     </div>
   </div>
 </section>
-<section class="block">
-  <article class="ip-card">
-    <div class="cover"><img src="../assets/img/hero-right-hand-portrait.webp" alt="A right hand reaching out of a dark rainforest" width="941" height="1672"></div>
-    <div>
-      <h2><a href="originals/index.html"><i>The Right-Handed God</i></a></h2>
-      <p class="muted">Borneo rainforest · science-fiction trilogy</p>
-      <ul class="tags"><li>Trilogy completed</li><li>Book One free to read</li><li>Books Two &amp; Three unpublished</li><li>Open to adaptation inquiries</li></ul>
-    </div>
-  </article>
-</section>
-<section class="block trial-feature" aria-label="Interactive game: Seven Trials of the Valley">
-  <div class="trial-feature-card">
+
+<!-- ===================== Scene 3: Seven Trials and the four tribes ===================== -->
+<section class="act act-trials" id="act3" data-act="2" aria-label="Scene 3">
+  <div class="bg"><img src="../assets/img/scenes/p27-valley.webp" alt="AI-assisted image: a dark, circular valley, lamps burning in rows along the rock walls" width="1728" height="1152" loading="lazy"></div>
+  <div class="shade shade-left"></div>
+  <div class="copy">
     <p class="eyebrow">Interactive experience · The four tribes</p>
-    <h2>Seven Trials of the Valley</h2>
-    <p class="muted">Seven short trials, no right answers. How you pass decides which of the four tribes takes you in. A game, not a scene from the books.</p>
-    <div class="ve-crests" aria-hidden="true"><img src="../assets/img/crest/crest-tesi.svg" alt="" width="744" height="744" loading="lazy" decoding="async"><img src="../assets/img/crest/crest-lage.svg" alt="" width="744" height="744" loading="lazy" decoding="async"><img src="../assets/img/crest/crest-yaonan.svg" alt="" width="744" height="744" loading="lazy" decoding="async"><img src="../assets/img/crest/crest-shuoying.svg" alt="" width="744" height="744" loading="lazy" decoding="async"></div>
+    <h2 class="act-title">Seven Trials of the Valley</h2>
+    <p class="hook">Seven short trials, no right answers.<br>How you pass decides which of the four tribes takes you in.</p>
+    <ul class="crests" aria-label="Crests of the four tribes of the Dark Valley">
+      <li><img src="../assets/img/crest/crest-tesi.svg" alt="" width="744" height="744"><span>Tesi</span></li>
+      <li><img src="../assets/img/crest/crest-lage.svg" alt="" width="744" height="744"><span>Lage</span></li>
+      <li><img src="../assets/img/crest/crest-yaonan.svg" alt="" width="744" height="744"><span>Yaonan</span></li>
+      <li><img src="../assets/img/crest/crest-shuoying.svg" alt="" width="744" height="744"><span>Shuoying</span></li>
+    </ul>
     <div class="btns">
       <a class="btn btn-solid" href="../rugu-qishi/?lang=en" target="_blank" rel="noopener noreferrer">Play Seven Trials of the Valley</a>
       <a class="btn btn-line" href="originals/dark-valley/index.html">Meet the four tribes</a>
+      <button class="more" type="button" data-drawer="dr3" aria-controls="dr3" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>Details</button>
     </div>
   </div>
 </section>
-<section class="block related">
-  <h2>Games &amp; trailer</h2>
+
+<!-- ===================== Scene 4: characters ===================== -->
+<section class="act act-chars" id="act4" data-act="3" aria-label="Scene 4">
+  <div class="char-bgs" aria-hidden="true"></div>
+  <div class="char-fgs"></div>
+  <div class="shade shade-left shade-chars"></div>
+  <div class="copy copy-chars">
+    <p class="eyebrow">Characters · <span id="char-idx">01</span> / 07</p>
+    <h2 class="act-title" id="char-name">Wildflower</h2>
+    <p class="hook" id="char-hook">An exiled Tesi divine general who once saved thousands on a burning rope bridge.</p>
+    <div class="btns">
+      <button class="more" type="button" data-drawer="dr4" aria-controls="dr4" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>Details</button>
+    </div>
+  </div>
+  <div class="char-switch" role="group" aria-label="Switch character">
+    <button class="cs-arrow" type="button" id="char-prev" aria-label="Previous character">‹</button>
+    <ol class="cs-list" id="char-list"></ol>
+    <button class="cs-arrow" type="button" id="char-next" aria-label="Next character">›</button>
+  </div>
+</section>
+
+<!-- ===================== Scene 5: studio, collaboration and contact ===================== -->
+<section class="act act-studio" id="act5" data-act="4" aria-label="Scene 5">
+  <div class="triptych" aria-hidden="true">
+    <div class="tp"><img src="../assets/img/doors/door_studio_desk.webp" alt="" width="941" height="1672" loading="lazy"></div>
+    <div class="tp"><img src="../assets/img/doors/door_originals_pillar.webp" alt="" width="941" height="1672" loading="lazy"></div>
+    <div class="tp"><img src="../assets/img/doors/door_collaborate_hands.webp" alt="" width="941" height="1672" loading="lazy"></div>
+  </div>
+  <div class="shade shade-studio"></div>
+  <div class="copy copy-studio">
+    <p class="eyebrow">Yuanzi Studio</p>
+    <p class="studio-line"><a href="studio/index.html">A Sarawak writer's personal studio. Three novels are finished. Next, we want them to be seen.</a></p>
+    <div class="btns">
+      <a class="btn btn-line" href="studio/index.html">Studio</a>
+      <a class="btn btn-line" href="collaborate/index.html">Collaborate</a>
+      <a class="btn btn-line" href="contact/index.html">Contact</a>
+      <button class="more" type="button" data-drawer="dr5" aria-controls="dr5" aria-expanded="false"><span class="more-ico" aria-hidden="true">+</span>Details</button>
+    </div>
+  </div>
+  <footer class="act-foot">
+    <span>© 2026 Yuanzi Studio</span>
+    <a href="originals/index.html">Originals</a>
+    <a href="work/index.html">Work</a>
+    <a href="../index.html" lang="zh-Hans">中文</a>
+  </footer>
+</section>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ===================== Drawer 1: guide ===================== -->
+<aside class="drawer" id="dr1" role="dialog" aria-modal="true" aria-labelledby="dr1-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="Close">×</button>
+  <p class="eyebrow">A guide to this page</p>
+  <h2 id="dr1-t">Yuanzi Studio</h2>
+  <p class="dr-lead">Five scenes, one below the next:</p>
+  <ol class="dr-acts">
+    <li><button type="button" data-goto="0" data-close-drawer><span>01</span>The right hand</button></li>
+    <li><button type="button" data-goto="1" data-close-drawer><span>02</span>The Right-Handed God trilogy</button></li>
+    <li><button type="button" data-goto="2" data-close-drawer><span>03</span>Seven Trials of the Valley and the four tribes</button></li>
+    <li><button type="button" data-goto="3" data-close-drawer><span>04</span>Characters</button></li>
+    <li><button type="button" data-goto="4" data-close-drawer><span>05</span>Studio, collaboration and contact</button></li>
+  </ol>
+  <ul class="tags"><li>Trilogy completed</li><li>Book One free to read</li><li>Books Two &amp; Three unpublished</li><li>Open to adaptation inquiries</li></ul>
+  <div class="btns"><a class="btn btn-solid" href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">Read Book One Free</a><a class="btn btn-line" href="originals/index.html">Originals</a></div>
+</aside>
+
+<!-- ===================== Drawer 2: the trilogy ===================== -->
+<aside class="drawer" id="dr2" role="dialog" aria-modal="true" aria-labelledby="dr2-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="Close">×</button>
+  <p class="eyebrow">Originals</p>
+  <p class="dr-sub muted">The studio's own original projects: what each work is, how far along it is, and what you can read now.</p>
+  <h2 id="dr2-t">The Right-Handed God</h2>
+  <p class="dr-lead">A science-fiction trilogy that begins in the Borneo rainforest, about the left and right hands of life, the limits of human perception, and what it costs to understand one another.</p>
+  <ul class="tags"><li>Trilogy completed</li><li>Book One free to read</li><li>Books Two &amp; Three unpublished</li><li>Open to adaptation inquiries</li></ul>
+  <dl class="spec">
+    <dt>Book One</dt><dd>The Borneo Heresy</dd>
+    <dt>Book Two</dt><dd>Book Two: The Chiral Covenant</dd>
+    <dt>Book Three</dt><dd>Book Three: The Left Hand of Eden</dd>
+    <dt>Author</dt><dd>Yuanzi (Horace Yuan)</dd>
+    <dt>Status</dt><dd>All three books completed</dd>
+    <dt>How to read</dt><dd>Book One is free to read on the author's blog; Books Two and Three are not yet published</dd>
+    <dt>Length</dt><dd>Three books, 75 chapters, about 400,000 Chinese characters</dd>
+    <dt>Language</dt><dd>Original in Chinese. English translation: Coming soon</dd>
+    <dt>Audience</dt><dd>Adult readers who enjoy science fiction, novels of ideas and stories set in Borneo</dd>
+    <dt>Adaptation</dt><dd>Comics · Animation · Short film · Audio <span class="muted">(directions of interest, not commitments)</span></dd>
+    <dt>Image policy</dt><dd>The novel's text is the author's own. Character and scene images are AI-assisted.</dd>
+  </dl>
+  <h3>Characters</h3>
+  <dl class="spec spec-chars">
+    <dt>Wildflower</dt><dd>An exiled Tesi divine general who once saved thousands on a burning rope bridge. She can feel what others feel, but she cannot choose for them.</dd>
+    <dt>Yan Ming</dt><dd>A young man from Kuching, Puller's former student, with a gift for ancient scripts. In the valley he comes to understand a strange language, and slowly loses his own.</dd>
+    <dt>Alistair Puller</dt><dd>An archaeology professor who walks into the rainforest to answer his late father's question: is God right-handed?</dd>
+    <dt>Ximen</dt><dd>A 39-year-old Iban former air-force transport pilot. In the valley he tastes recognition for the first time, and begins to pay for his strength.</dd>
+    <dt>Ze'en</dt><dd>King of the Lage. He once hung from a cliff to save his dying children; now he means to end the tribes' division with a war.</dd>
+    <dt>Ailu</dt><dd>Chief of the Yaonan. He commands his army through a web of thought, and dies a little with every soldier who falls.</dd>
+    <dt>Lanji</dt><dd>Chief of the Shuoying, blind from birth, who knows the world through space and electromagnetic sense.</dd>
+  </dl>
+  <h3>Synopsis</h3>
+  <div class="prose">
+    <p>How many times can one man die?</p>
+    <p>Deep in the Borneo rainforest, under a vast dome of rock, lies the Dark Valley, where sunlight enters only from the south. Its four tribes have each carried civilisation deep into the body and the mind. The Yaonan share one mind: their chief, Ailu, commands his army through a web of thought and feels the death of every soldier who falls. The Shuoying read the world through spatial computation and electromagnetic sense, so their chief, blind from birth, can still perceive the person in front of her. The Lage grow up bonded to spirit beasts, "Two Hearts, One Soul", and to lose the beast may be to lose half of oneself. The Tesi hold precise command of their bodies and can read the feelings and intentions of others.</p>
+    <p>They have gifts outsiders would kill for, and still they cannot stop killing one another.</p>
+    <p>Professor Alistair Puller, an archaeologist, comes into the valley with his former student Yan Ming and the pilot Ximen, chasing a question his late father left behind: is God right-handed?</p>
+    <p>Change arrives before any answer. Yan Ming suddenly understands an unknown language and loses his own home dialect; the world turns into angles and probabilities before his eyes, and his feelings are stripped away layer by layer. Ximen's wounds close and his strength surges, but that body is burning through his life. Ze'en, king of the Lage, drives the four tribes towards a single day of battle as his children drift away from him, one by one. Wildflower, an exiled Tesi divine general, wants people to understand one another; the other road asks them first to bow to the blade.</p>
+    <p>When gunfire from the outside world finally breaks into the valley, some grow stronger, some see more clearly, and some begin to lose the people they used to be.</p>
+  </div>
+  <h3>Look and feel</h3>
+  <p class="prose-p">Mist, cold light beneath a dome of stone, a river on a rainy night, seas of grass and of forest. Ink blue, charcoal, fog blue, silver and moss green, with now and then a touch of dark gold. Not a bright jungle adventure, but a quiet, deep world that makes you want to take one more step inside.</p>
+  <div class="btns"><a class="btn btn-solid" href="originals/index.html">Enter Originals</a><a class="btn btn-line" href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">Read Book One</a><a class="btn btn-line" href="https://www.penana.com/story/234682" target="_blank" rel="noopener noreferrer">Read on Penana</a><a class="btn btn-line" href="collaborate/index.html">Talk to us</a></div>
+</aside>
+
+<!-- ===================== Drawer 3: Seven Trials and the four tribes ===================== -->
+<aside class="drawer" id="dr3" role="dialog" aria-modal="true" aria-labelledby="dr3-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="Close">×</button>
+  <p class="eyebrow">Interactive experience · The four tribes</p>
+  <h2 id="dr3-t">Seven Trials of the Valley</h2>
+  <p class="dr-lead">Seven short trials, no right answers. How you pass decides which of the four tribes takes you in. A game, not a scene from the books.</p>
+  <div class="btns"><a class="btn btn-solid" href="../rugu-qishi/?lang=en" target="_blank" rel="noopener noreferrer">Play Seven Trials of the Valley</a></div>
+  <h3>The Dark Valley · The Four Tribes</h3>
+  <p class="prose-p">The Tesi, the Lage, the Yaonan and the Shuoying: what each believes, how each lives, and the cycle in which each breaks the next.</p>
+  <ul class="crests crests-sm" aria-hidden="true">
+    <li><img src="../assets/img/crest/crest-tesi.svg" alt=""><span>Tesi</span></li>
+    <li><img src="../assets/img/crest/crest-lage.svg" alt=""><span>Lage</span></li>
+    <li><img src="../assets/img/crest/crest-yaonan.svg" alt=""><span>Yaonan</span></li>
+    <li><img src="../assets/img/crest/crest-shuoying.svg" alt=""><span>Shuoying</span></li>
+  </ul>
+  <div class="btns"><a class="btn btn-line" href="originals/dark-valley/index.html">Enter the valley</a><a class="btn btn-line" href="https://www.penana.com/story/234682" target="_blank" rel="noopener noreferrer">Read on Penana</a></div>
+  <h3>Related · Games &amp; trailer</h3>
   <p class="muted">Play and watch (opens in a new window)</p>
-  <ul class="related-links">
+  <ul class="links">
     <li><a href="https://yuanzikongjian-create.github.io/the-right-handed-god/" target="_blank" rel="noopener noreferrer">Card game: The Selan Trial</a></li>
     <li><a href="https://yuanzikongjian-create.github.io/yuanzi-studio/rugu-qishi/" target="_blank" rel="noopener noreferrer">Interactive game: Seven Trials of the Valley</a></li>
     <li><a href="https://yuanzikongjian-create.github.io/the-right-handed-god/hub.html" target="_blank" rel="noopener noreferrer">Games hub</a></li>
     <li><a href="https://yuanzikongjian-create.github.io/the-right-handed-god/media/trailer_zh.mp4" target="_blank" rel="noopener noreferrer">Chinese trailer</a></li>
   </ul>
-</section>
-<section class="block center">
-  <p class="big"><a href="studio/index.html">A Sarawak writer's personal studio. Three novels are finished. Next, we want them to be seen.</a></p>
-</section>
-<section class="block center">
-  <a class="chips" href="collaborate/index.html"><span>Adaptation &amp; co-development</span><span>Publishing &amp; distribution</span><span>Character likeness</span><span>Festivals &amp; pitches</span></a>
-</section>
-<section class="block doors" aria-label="Step inside">
-  <p class="eyebrow">Step inside</p>
-  <div class="door-row"><a class="door door-studio" href="studio/index.html"><picture><source type="image/webp" srcset="../assets/img/doors/door_studio_desk.webp"><img src="../assets/img/doors/door_studio_desk.jpg" alt="AI-assisted image: a dark writing desk with a film camera, a reel of film and manuscript pages under a lamp" width="941" height="1672" loading="lazy" decoding="async"></picture><span class="door-t">STUDIO</span><span class="door-s">A one-person studio in Kuching</span></a><a class="door door-orig" href="originals/index.html"><picture><source type="image/webp" srcset="../assets/img/doors/door_originals_pillar.webp"><img src="../assets/img/doors/door_originals_pillar.jpg" alt="AI-assisted image: a tiny silhouette standing at the foot of a vast moss-covered stone pillar in the mist" width="941" height="1672" loading="lazy" decoding="async"></picture><span class="door-t">ORIGINALS</span><span class="door-s">The Right-Handed God trilogy</span></a><a class="door door-collab" href="collaborate/index.html"><picture><source type="image/webp" srcset="../assets/img/doors/door_collaborate_hands.webp"><img src="../assets/img/doors/door_collaborate_hands.jpg" alt="AI-assisted image: two hands about to touch across a glowing doorway" width="941" height="1672" loading="lazy" decoding="async"></picture><span class="door-t">COLLABORATE</span><span class="door-s">Adaptation, publishing and character work</span></a></div>
-</section>
-<section class="block contact-strip">
-  <p>Write to us with a few lines about what you have in mind and who you are (an organisation, or for individual creators, your public account).</p>
-  <p><a href="mailto:yuanzikongjian@gmail.com">yuanzikongjian@gmail.com</a></p>
-</section>
-<nav class="pager" aria-label="Page navigation"><span></span><a class="pg-next" href="../en/studio/index.html"><span class="pg-k">Next →</span><span class="pg-t">Studio</span></a></nav>
-</main>
-<footer class="site-footer">
-  <ul class="foot-nav"><li><a href="../en/index.html" aria-current="page">Home</a></li><li><a href="../en/studio/index.html">Studio</a></li><li><a href="../en/originals/index.html">Originals</a></li><li><a href="../en/collaborate/index.html">Collaborate</a></li><li><a href="../en/work/index.html">Work</a></li><li><a href="../en/contact/index.html">Contact</a></li></ul>
-  <p><a class="lang" href="../index.html" lang="zh-Hans">中文</a></p>
-  <p class="small">© 2026 Yuanzi Studio</p>
-</footer>
-<script src="../assets/reveal.js"></script>
-<script src="../assets/geo.js"></script>
-<script src="../assets/nav.js"></script>
-<script src="../assets/plx.js"></script>
+</aside>
+
+<!-- ===================== Drawer 4: current character ===================== -->
+<aside class="drawer" id="dr4" role="dialog" aria-modal="true" aria-labelledby="dr4-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="Close">×</button>
+  <p class="eyebrow">Characters</p>
+  <h2 id="dr4-t">Wildflower</h2>
+  <p class="dr-lead" id="dr4-bio"></p>
+  <figure class="dr-sheet"><img id="dr4-sheet" src="../assets/img/chars/yehua.webp" alt="" width="800" height="1200"></figure>
+  <div class="btns"><a class="btn btn-solid" href="originals/index.html">Originals · Characters</a></div>
+</aside>
+
+<!-- ===================== Drawer 5: studio, collaboration and contact ===================== -->
+<aside class="drawer" id="dr5" role="dialog" aria-modal="true" aria-labelledby="dr5-t" aria-hidden="true" inert>
+  <button class="dr-close" type="button" aria-label="Close">×</button>
+  <p class="eyebrow">Studio</p>
+  <h2 id="dr5-t">Yuanzi Studio</h2>
+  <div class="prose">
+    <p>Yuanzi Studio is the personal creative studio of Yuanzi, based in Kuching, Sarawak.</p>
+    <p>Yuanzi, whose English name is Horace Yuan, is a writer from Sarawak. He has published a science-fiction novel, 《慧军创世纪》 (unofficial English title: The Legend of Borneo), and made the short film <i>Valentine</i>, which opened the Kota Kinabalu International Film Festival (KKIFF).</p>
+    <p>Then he began a story set in the rainforests of Borneo, and it grew into three books. <i>The Right-Handed God</i> trilogy is the studio's first original IP, and all three books are finished.</p>
+    <p>The studio is small, and it only works on stories it believes in. We'd like to work with people who know this land and know how to tell a story, and imagine together what else the story could become.</p>
+    <p>The novel's text is the author's own. Character and scene images are AI-assisted.</p>
+  </div>
+  <h3>Mission</h3>
+  <p class="prose-p">To finish the stories that grew out of Borneo, to tell them well, and to find each of them the form that will carry it to readers and audiences further away.</p>
+  <h3>Vision</h3>
+  <p class="prose-p">When the world reads Borneo, we want it to find more than a rainforest: people who think, love, misunderstand one another, and still try to understand, there under the canopy.</p>
+  <h3>About · Step inside</h3>
+  <ul class="links">
+    <li><a href="studio/index.html">Studio</a><span class="muted">A one-person studio in Kuching</span></li>
+    <li><a href="originals/index.html">Originals</a><span class="muted">The Right-Handed God trilogy</span></li>
+    <li><a href="collaborate/index.html">Collaborate</a><span class="muted">Adaptation, publishing and character work</span></li>
+  </ul>
+  <h3>What the studio does</h3>
+  <ul class="plain">
+    <li><b>Original IP development</b>: worlds, characters and visual materials, grown from long-form fiction.</li>
+    <li><b>Adaptation and co-development talks</b>: short films, trailers, comics and other visual forms. These are directions we are open to discuss, not commitments.</li>
+    <li><b>Publishing and distribution talks</b>: print, e-book and other channels.</li>
+    <li><b>Character likeness and licensing interest</b>: character-likeness collaborations now; merchandise and licensing to be discussed later.</li>
+    <li><b>Industry festivals and pitch events</b>: bringing the work to markets, labs and pitch sessions.</li>
+  </ul>
+  <h3>Collaborate · What we can talk about</h3>
+  <p class="prose-p"><i>The Right-Handed God</i> is finished. But the people in it don't have real faces yet, and no one has truly seen that valley.</p>
+  <p class="prose-p">If you're also wondering what this story could become, let's talk first.</p>
+  <ul class="chips"><li>Adaptation &amp; co-development</li><li>Publishing &amp; distribution</li><li>Character likeness</li><li>Festivals &amp; pitches</li></ul>
+  <ol class="num">
+    <li><b>Short films and trailers</b>: bring one scene or one character to the screen first.</li>
+    <li><b>Comics and visual adaptation</b>: draw the four tribes, the stone dome and the sea of grass into a world you can turn the pages of.</li>
+    <li><b>Publishing and distribution</b>: help the trilogy reach the right readers in the right form.</li>
+    <li><b>Character likeness</b>: let one of these characters wear your face.</li>
+    <li><b>Merchandise and licensing</b>: for later. For now, the door is open.</li>
+    <li><b>Festivals and pitch events</b>: take the work to more people in the right places.</li>
+  </ol>
+  <h3>Character likeness</h3>
+  <div class="prose">
+    <p>Deep in the rainforest there is an unfamiliar world. Its people have their own faiths and desires, and people they can't bear to lose. They have already lived once on the page; now we'd like them to step into pictures.</p>
+    <p>You won't need to come in for a shoot. With your consent, we use your appearance as a reference to create a character image with AI. We start with a single image, and within an agreed range of trials and adjustments, we see together who she turns out to be.</p>
+    <p>How your photos are handled, where the image is used, for how long, and how it is shared and credited: we agree all of that clearly before anything begins. Liking the story is never a reason to agree to anything you're not comfortable with.</p>
+  </div>
+  <h3>What we don't do</h3>
+  <ul class="plain"><li>No volume production work unrelated to the studio's own IPs.</li><li>No sale of, or promises about, rights that are not yet settled.</li><li>No commitment to fixed timelines.</li></ul>
+  <h3>Before we begin</h3>
+  <ul class="plain"><li>Book One stays free to read.</li><li>Character and scene images are AI-assisted.</li><li>Any paid use, physical product or filmed adaptation needs a separate written agreement.</li></ul>
+  <h3>Contact · Get in touch</h3>
+  <p class="prose-p">Write to us with a few lines about what you have in mind and who you are (an organisation, or for individual creators, your public account).</p>
+  <p class="mail"><a href="mailto:yuanzikongjian@gmail.com">yuanzikongjian@gmail.com</a></p>
+  <dl class="spec">
+    <dt>Location</dt><dd>Kuching, Sarawak</dd>
+    <dt>Social</dt><dd class="social"><a href="https://x.com/Horaceyuan" target="_blank" rel="noopener noreferrer">X</a><a href="https://yuanzikongjian.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a><a href="https://yuanzikongjian.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog</a></dd>
+    <dt>Replies</dt><dd>Usually within a week.</dd>
+  </dl>
+  <h3>FAQ</h3>
+  <details><summary>Do I have to pay to read the novel?</summary><p>Book One is free to read on the author's blog. Books Two and Three are finished but not yet published.</p></details>
+  <details><summary>Are the images on this site made with AI?</summary><p>The novel's text is the author's own. Character and scene images are AI-assisted.</p></details>
+  <details><summary>Can I use the character images?</summary><p>Please don't use them commercially without written permission. If you'd like to use them, write to us; any arrangement will be agreed separately in writing.</p></details>
+  <details><summary>Do I need to attend a photo shoot for a likeness collaboration?</summary><p>No. With your consent, we work from reference images you provide. How the photos are handled, where the image appears and for how long are all agreed before we begin.</p></details>
+  <details><summary>Is there an English edition?</summary><p>Coming soon</p></details>
+  <details><summary>How soon will you reply?</summary><p>Usually within a week.</p></details>
+  <div class="btns"><a class="btn btn-line" href="studio/index.html">Studio</a><a class="btn btn-line" href="collaborate/index.html">Collaborate</a><a class="btn btn-line" href="contact/index.html">Contact</a></div>
+  <p class="copy-right">© 2026 Yuanzi Studio</p>
+</aside>
+
+<script src="../assets/v4/app.js"></script>
 <script data-goatcounter="https://yuanzistudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>
-/* v3.7：首页导航在首屏透明叠加；滚过首屏或手机菜单展开时变为暗色半透明 */
-(function(){
-  var h=document.querySelector('.site-header'), hero=document.querySelector('.hero'), n=document.getElementById('site-nav');
-  if(!h||!hero) return;
-  function upd(){
-    var open=!!(n&&n.classList.contains('open'));
-    var past=hero.getBoundingClientRect().bottom<=h.offsetHeight+8;
-    h.classList.toggle('is-solid', open||past);
-  }
-  window.addEventListener('scroll',upd,{passive:true});
-  document.addEventListener('scroll',upd,{passive:true,capture:true});
-  window.addEventListener('resize',upd);
-  if(n&&window.MutationObserver) new MutationObserver(upd).observe(n,{attributes:true,attributeFilter:['class']});
-  upd();
-})();
-</script>
 </body>
 </html>
