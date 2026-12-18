@@ -27,7 +27,7 @@ h3{font-size:15px;color:var(--text2);letter-spacing:.08em;margin-top:1.4em}
 p{margin:0 0 1em}
 .kicker{color:var(--accent);font-size:13px;letter-spacing:.2em;margin-bottom:10px}
 .muted{color:var(--text3);font-size:13px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#1a1410;font-weight:600;letter-spacing:.05em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#1a1410;font-weight:600;letter-spacing:.05em;text-decoration:none;text-align:center}
 .btn:hover{background:#d8b388}
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--accent)}
@@ -139,3 +139,11 @@ p{margin:0 0 1em}
   .top{padding:10px 14px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+
+/* backlinks result actions */
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.result-actions .btn{padding:10px 18px;font-size:14px}
+@media (max-width:760px){
+  .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .result-actions .btn{width:100%;padding:10px 10px;font-size:13.5px}
+}

@@ -24,6 +24,9 @@
     document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
     document.title = t('docTitle');
     document.querySelectorAll('[data-k]').forEach(paint);
+    document.querySelectorAll('[data-href-zh]').forEach(function (el) {
+      el.setAttribute('href', LANG === 'zh' ? el.getAttribute('data-href-zh') : el.getAttribute('data-href-en'));
+    });
     document.getElementById('btn-lang').setAttribute('aria-label', t('langLabel'));
   }
   document.getElementById('btn-lang').addEventListener('click', function () {
@@ -438,7 +441,12 @@
     });
     right.appendChild(bars);
     right.appendChild(h('p', 'muted', 'readMore')).style.marginTop = '18px';
-    var rb = h('button', 'btn', 'restart'); rb.id = 'btn-restart'; rb.onclick = intro; right.appendChild(rb);
+    var acts = h('div', 'result-actions');
+    var bPen = h('a', 'btn', 'readPenana'); bPen.id = 'btn-read-penana'; bPen.href = 'https://www.penana.com/story/234682'; bPen.target = '_blank'; bPen.rel = 'noopener noreferrer'; acts.appendChild(bPen);
+    var bBlog = h('a', 'btn ghost', 'readBlog'); bBlog.id = 'btn-read-blog'; bBlog.href = 'https://yuanzikongjian.blogspot.com/'; bBlog.target = '_blank'; bBlog.rel = 'noopener noreferrer'; acts.appendChild(bBlog);
+    var bHome = h('a', 'btn ghost', 'backHome'); bHome.id = 'btn-home'; bHome.setAttribute('data-href-zh', '../index.html'); bHome.setAttribute('data-href-en', '../en/index.html'); bHome.href = LANG === 'zh' ? '../index.html' : '../en/index.html'; acts.appendChild(bHome);
+    var rb = h('button', 'btn ghost', 'restart'); rb.id = 'btn-restart'; rb.onclick = intro; acts.appendChild(rb);
+    right.appendChild(acts);
     var dc = h('p', 'muted disclaimer', 'disclaimer'); dc.id = 'disclaimer'; right.appendChild(dc);
     wrap.appendChild(right); app.appendChild(wrap);
     app.setAttribute('data-winner', w);
