@@ -1006,3 +1006,77 @@ body.home-page .door::before{background:linear-gradient(0deg,rgba(10,6,16,.92) 0
 .block:has(> .char-carousel) .char-ui{max-width:none}
 .block:has(> .char-carousel) .char-slot.is-left{transform:translate(-152%,-50%) scale(.9)}
 .block:has(> .char-carousel) .char-slot.is-right{transform:translate(52%,-50%) scale(.9)}
+
+/* =====================================================================
+   v4.1 子页统一：与 v4.0 首页同源的去灰提纯深暗紫体系（2026-12-18，本地，未部署）
+   ===================================================================== */
+body.subpage{
+  --ink:#07050c; --ink-2:#0b0714; --night:#07050c; --stone:#0b0714;
+  --bone:#efe9dd; --moss:#c9c1d6; --gold:#c9a96a;
+  background:var(--ink);color:var(--bone);
+}
+html:has(body.subpage){background:#07050c}
+@keyframes v41-subin{from{opacity:0}to{opacity:1}}
+body.subpage{animation:v41-subin .8s cubic-bezier(.22,.61,.36,1) both}
+/* 背景：纯净深暗紫，去掉漂移光斑与几何线框 */
+body.subpage::before{background:radial-gradient(90vmax 60vmax at 50% 0%,rgba(30,18,51,.38),transparent 70%),linear-gradient(180deg,#0b0714 0%,#07050c 55%,#07050c 100%);animation:none}
+body.subpage .geo{display:none}
+
+/* 顶栏：与首页一致的透明叠加 */
+body.subpage .site-header{position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(180deg,rgba(7,5,12,.78),rgba(7,5,12,.28) 70%,rgba(7,5,12,0));-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;padding:1.35rem 5vw}
+body.subpage .brand{letter-spacing:.16em;font-size:1rem;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+body.subpage .site-nav{font-size:.86rem;letter-spacing:.18em;gap:2.1rem}
+body.subpage .site-nav ul{gap:2.1rem}
+body.subpage .site-nav a,body.subpage .site-nav .lang{text-shadow:0 1px 12px rgba(0,0,0,.85)}
+body.subpage .site-nav a[aria-current="page"]{border-bottom-color:var(--gold)}
+body.subpage .lang{color:#c9c1d6!important}
+
+/* 横幅头图 */
+.banner-hero{position:relative;height:clamp(340px,58vh,600px);overflow:hidden;background:#07050c}
+.banner-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.banner-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(7,5,12,.55) 0%,rgba(7,5,12,.08) 26%,rgba(7,5,12,0) 45%),
+  linear-gradient(0deg,#07050c 0%,rgba(7,5,12,.86) 16%,rgba(7,5,12,.42) 40%,rgba(7,5,12,0) 72%)}
+.bh-studio img{object-position:50% 18%}
+.bh-originals img{object-position:50% 52%}
+.bh-valley img{object-position:50% 55%}
+.bh-collab img{object-position:50% 22%}
+.bh-work img{object-position:50% 42%}
+.bh-contact img{object-position:62% 45%;filter:brightness(.62) saturate(.85)}
+body.subpage .banner-hero + main .page-head{position:relative;z-index:2;margin-top:clamp(-1.2rem,-1.5vh,-.75rem);padding-top:.25rem}
+
+/* 正文：撤掉大块细线磨砂框，改为大留白 */
+body.subpage .block::before{display:none}
+body.subpage .block + .block::after,body.subpage .site-footer::before{background:none}
+body.subpage .block{max-width:1120px}
+body.subpage .block:has(> .char-carousel){max-width:none}
+body.subpage h1,body.subpage .mega{font-weight:300;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+body.subpage h2{color:var(--bone);font-weight:400}
+body.subpage h2::before{background:rgba(201,169,106,.8)}
+
+/* 按钮：与首页一致 */
+body.subpage .btn{border-radius:0;letter-spacing:.2em;background-image:none;transition:background-color .3s,color .3s,border-color .3s}
+body.subpage .btn-solid{background:rgba(201,169,106,.92);color:#120c08;border:1px solid rgba(201,169,106,.92)}
+body.subpage .btn-solid:hover{background:#dcc08a;color:#120c08;border-color:#dcc08a}
+body.subpage .btn-line{border:1px solid rgba(239,233,221,.55);color:var(--bone);background:rgba(7,5,12,.25)}
+body.subpage .btn-line:hover{border-color:var(--gold);color:var(--gold);background:rgba(7,5,12,.25)}
+body.subpage .btn:active{background:rgba(201,169,106,.7);color:#120c08}
+
+/* 入谷七试醒目入口：保留醒目，但去掉细线方框，改用暖金微光底 */
+body.subpage .trial-feature-card{border:0;background:radial-gradient(70% 90% at 50% 0%,rgba(201,169,106,.12),transparent 70%),linear-gradient(180deg,rgba(20,13,34,.7),rgba(11,7,20,.35));padding:clamp(2rem,4vw,3.2rem)}
+
+/* 页尾翻页与页脚：只留极淡分隔 */
+body.subpage .site-footer{background:transparent}
+
+@media (max-width:768px){
+  body.subpage .site-header{position:fixed;padding:.9rem 1.25rem;align-items:center}
+  body.subpage .menu-btn{display:inline-flex;align-items:center;min-height:0;background:rgba(9,6,17,.55);border:1px solid rgba(239,233,221,.3);border-radius:999px;padding:.42rem .95rem;color:var(--bone);font-size:.8rem;letter-spacing:.16em}
+  body.subpage .menu-btn[aria-expanded="true"]{border-color:rgba(201,169,106,.55);color:var(--gold)}
+  body.subpage .lang-bar{color:#c9c1d6!important;font-size:.85rem;text-shadow:0 1px 10px #000}
+  body.subpage .js .site-nav.open{background:rgba(7,5,12,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:.6rem 0 1rem;border-bottom:1px solid rgba(201,169,106,.18)}
+  body.subpage .site-nav ul li a{display:block;padding:.35rem 0}
+  .banner-hero{height:clamp(260px,46vh,420px)}
+  .bh-contact img{object-position:66% 40%}
+  body.subpage .block{padding-left:1.5rem;padding-right:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){body.subpage{animation:none}}
