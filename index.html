@@ -8,7 +8,7 @@
 <title>首页 · 元子空间</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="home-page">
 <header class="site-header">
   <a class="brand" href="index.html">元子空间</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
@@ -108,5 +108,22 @@
 <script src="assets/nav.js"></script>
 <script src="assets/plx.js"></script>
 <script data-goatcounter="https://yuanzistudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* v3.7：首页导航在首屏透明叠加；滚过首屏或手机菜单展开时变为暗色半透明 */
+(function(){
+  var h=document.querySelector('.site-header'), hero=document.querySelector('.hero'), n=document.getElementById('site-nav');
+  if(!h||!hero) return;
+  function upd(){
+    var open=!!(n&&n.classList.contains('open'));
+    var past=hero.getBoundingClientRect().bottom<=h.offsetHeight+8;
+    h.classList.toggle('is-solid', open||past);
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  document.addEventListener('scroll',upd,{passive:true,capture:true});
+  window.addEventListener('resize',upd);
+  if(n&&window.MutationObserver) new MutationObserver(upd).observe(n,{attributes:true,attributeFilter:['class']});
+  upd();
+})();
+</script>
 </body>
 </html>
