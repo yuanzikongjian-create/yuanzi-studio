@@ -911,3 +911,16 @@ html[lang="en"] .vb-cap{letter-spacing:.18em}
 }
 :where(html:not([lang="en"])) h1{line-height:1.3}
 .char-modal-box h3{margin-bottom:.7em}
+
+/* === v3.6 backlinks: prominent Seven Trials feature card === */
+.trial-feature-card{border:1px solid rgba(201,169,106,.45);background:linear-gradient(155deg,rgba(201,169,106,.08),rgba(11,10,9,.65) 55%,rgba(15,27,25,.55));padding:clamp(1.6rem,3.6vw,2.8rem);position:relative}
+.trial-feature-card h2{margin:.2rem 0 .6rem;color:var(--bone)}
+.trial-feature-card .muted{max-width:44em;margin-bottom:1.1rem}
+.trial-feature-card .ve-crests{margin:1.1rem 0 1.5rem}
+.trial-feature-card .btns{margin-top:.4rem}
+@media (max-width:640px){
+  .trial-feature-card{padding:1.4rem 1.2rem}
+  .trial-feature-card .ve-crests{gap:.9rem}
+  .trial-feature-card .ve-crests img{width:48px}
+  .trial-feature-card .btns .btn{width:100%}
+}
