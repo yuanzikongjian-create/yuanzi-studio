@@ -924,3 +924,85 @@ html[lang="en"] .vb-cap{letter-spacing:.18em}
   .trial-feature-card .ve-crests img{width:48px}
   .trial-feature-card .btns .btn{width:100%}
 }
+
+/* =====================================================================
+   v3.7 满屏通栏与全宽剧照（2026-12-18，本地，未部署）
+   ===================================================================== */
+
+/* ---- 1) 首页首屏真满屏 + 导航透明叠加（仅 body.home-page）---- */
+body.home-page .site-header{position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg,rgba(10,6,16,.62) 0%,rgba(10,6,16,.22) 65%,rgba(10,6,16,0) 100%);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent;transition:background .45s var(--ease),border-color .45s var(--ease)}
+body.home-page .site-header .brand,body.home-page .site-header .site-nav a,body.home-page .site-header .lang{text-shadow:0 1px 12px rgba(0,0,0,.85)}
+body.home-page .site-header.is-solid{background:rgba(10,6,16,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(201,169,106,.14)}
+body.home-page .hero{aspect-ratio:auto;max-height:none;height:100vh;height:100svh}
+body.home-page .hero-media{-webkit-mask-image:none;mask-image:none}
+body.home-page .hero-img,body.home-page .plx img{object-position:center}
+body.home-page .hero::after{display:block;background:
+  linear-gradient(90deg,rgba(10,6,16,.72) 0%,rgba(10,6,16,.36) 28%,rgba(10,6,16,0) 50%),
+  linear-gradient(180deg,rgba(10,6,16,.5) 0%,rgba(10,6,16,0) 20%),
+  linear-gradient(0deg,rgba(10,6,16,.6) 0%,rgba(10,6,16,0) 24%)}
+body.home-page .tagline{top:calc(9% + 3.2rem)}
+@media (max-width:768px),(orientation:portrait){
+  body.home-page .hero{display:block;height:100vh;height:100svh}
+  body.home-page .hero-media{position:absolute;inset:0;margin-top:0;order:0}
+  body.home-page .hero-media > picture{height:100%}
+  body.home-page .hero-img,body.home-page .plx img{height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 38%}
+  body.home-page .hero::after{display:block;background:
+    linear-gradient(180deg,rgba(6,9,12,.78) 0%,rgba(6,9,12,.42) 24%,rgba(6,9,12,0) 44%),
+    linear-gradient(0deg,rgba(6,9,12,.88) 0%,rgba(6,9,12,.55) 20%,rgba(6,9,12,0) 40%)}
+  body.home-page .tagline,body.home-page html[lang="en"] .tagline{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:calc(4.6rem + 2vh);padding:0}
+  body.home-page .hero-text{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:5.5%;padding:0;max-width:none}
+}
+/* 横屏矮桌面：tagline 避开固定导航 */
+@media (min-width:769px) and (max-height:720px){body.home-page .tagline{top:calc(5% + 3.6rem)}}
+
+/* ---- 2) 首页三扇门全宽通栏 ---- */
+body.home-page .block.doors{max-width:none;padding-left:0;padding-right:0;padding-bottom:0}
+body.home-page .doors .eyebrow{padding:0 var(--pad)}
+body.home-page .door-row{gap:clamp(2px,.35vw,6px)}
+body.home-page .door{aspect-ratio:3/4}
+body.home-page .door-studio img{object-position:50% 0%}
+body.home-page .door-orig img{object-position:50% 45%}
+body.home-page .door-collab img{object-position:50% 8%}
+body.home-page .door-t{font-size:clamp(1.5rem,2.6vw,2.4rem)}
+html[lang="en"] body.home-page .door-t{font-size:clamp(1.25rem,2.1vw,2rem)}
+@media (max-width:640px){
+  body.home-page .door{aspect-ratio:4/5}
+  body.home-page .door-studio img{object-position:50% 0%}
+  body.home-page .door-orig img{object-position:50% 58%}
+  body.home-page .door-collab img{object-position:50% 14%}
+}
+
+/* ---- 2b) 三扇门：减弱四周渐隐，图片铺满到画面下部，标题压在图上的暗渐变上 ---- */
+body.home-page .door img{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 80%,rgba(0,0,0,.55) 93%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 80%,rgba(0,0,0,.55) 93%,transparent 100%)}
+body.home-page .door::before{background:linear-gradient(0deg,rgba(10,6,16,.92) 0,rgba(10,6,16,.62) 16%,rgba(10,6,16,.18) 34%,transparent 52%)}
+
+/* ---- 3) 原创 IP 页人物剧照全宽电影画幅（轮播逻辑与弹窗不变）---- */
+.block:has(> .char-carousel){max-width:none;padding-left:0;padding-right:0}
+.block:has(> .char-carousel) > h2{padding:0 var(--pad);text-align:center}
+.block:has(> .char-carousel) .char-ui{position:relative;display:block;width:100%}
+.block:has(> .char-carousel) .char-stage{display:block;width:100%;max-width:none;height:clamp(560px,min(86vh,52vw),900px);overflow:hidden}
+.block:has(> .char-carousel) .char-slot{width:auto;height:92%;aspect-ratio:3/4}
+.block:has(> .char-carousel) .char-slot.is-center{width:auto;transform:translate(-50%,-50%)}
+.block:has(> .char-carousel) .char-slot.is-left{transform:translate(-156%,-50%) scale(.88)}
+.block:has(> .char-carousel) .char-slot.is-right{transform:translate(56%,-50%) scale(.88)}
+.block:has(> .char-carousel) .char-slot.is-out-left{transform:translate(-262%,-50%) scale(.8)}
+.block:has(> .char-carousel) .char-slot.is-out-right{transform:translate(162%,-50%) scale(.8)}
+.block:has(> .char-carousel) .char-slot img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.block:has(> .char-carousel) .char-nav{position:absolute;top:50%;z-index:6;margin:0;transform:translateY(-50%);width:3rem;height:3.4rem;background:rgba(10,6,16,.5);border-color:rgba(201,169,106,.5)}
+.block:has(> .char-carousel) .char-nav.prev{left:clamp(.6rem,2vw,2rem)}
+.block:has(> .char-carousel) .char-nav.next{right:clamp(.6rem,2vw,2rem)}
+.block:has(> .char-carousel) .char-caption{padding:0 var(--pad);max-width:40em}
+@media (max-width:760px){
+  .block:has(> .char-carousel) .char-stage{height:clamp(420px,128vw,560px)}
+  .block:has(> .char-carousel) .char-slot{height:96%}
+  .block:has(> .char-carousel) .char-slot.is-left{transform:translate(-124%,-50%) scale(.84)}
+  .block:has(> .char-carousel) .char-slot.is-right{transform:translate(24%,-50%) scale(.84)}
+  .block:has(> .char-carousel) .char-nav{top:auto;bottom:.6rem;transform:none;width:2.6rem;height:2.8rem}
+  .block:has(> .char-carousel) .char-nav.prev{left:var(--pad)}
+  .block:has(> .char-carousel) .char-nav.next{left:calc(var(--pad) + 3.1rem);right:auto}
+}
+
+/* ---- 3b) 轮播外框原 max-width:820px 放开为全宽；两侧剧照贴近中间一张 ---- */
+.block:has(> .char-carousel) .char-ui{max-width:none}
+.block:has(> .char-carousel) .char-slot.is-left{transform:translate(-152%,-50%) scale(.9)}
+.block:has(> .char-carousel) .char-slot.is-right{transform:translate(52%,-50%) scale(.9)}
