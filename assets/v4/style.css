@@ -428,3 +428,28 @@ html:not(.v41-js) .bg,html:not(.v41-js) .char-bgs,html:not(.v41-js) .char-fgs,ht
 /* v4.1 修正：proximity 在 Chrome 里仍会把不足半屏的滚轮滚动弹回上一幕；桌面改为不吸附，滚轮/触控板完全自由顺滑，翻页交给箭头、圆点与键盘的缓动滚动 */
 .snap{scroll-snap-type:none}
 .act{scroll-snap-align:none}
+
+/* =====================================================================
+   v4.3 首页顶栏新增「关于作者 / About」（2026-12-22，本地，未部署）
+   769–1100px 的首页顶栏改为与子页一致的汉堡菜单：加入第 7 个菜单项后，
+   这一段宽度放不下横排菜单（英文首页品牌被挤成两行、中文首页 769px 附近菜单文字被挤断）。
+   只复制 ≤768px 里的顶栏规则，不改幕内容布局。
+   ===================================================================== */
+@media (min-width:769px) and (max-width:1100px){
+  .topbar{padding:.9rem 1.25rem;align-items:center;background:linear-gradient(180deg,rgba(7,5,12,.78),rgba(7,5,12,0))}
+  .topbar .brand{order:1;font-size:.95rem}
+  .topbar .lang-bar{display:inline-block;order:2;margin-left:auto;margin-right:.8rem;color:var(--soft);font-size:.85rem;letter-spacing:.12em;padding:.35rem .2rem;text-shadow:0 1px 10px #000}
+  .topbar .menu-btn{display:inline-flex;order:3;align-items:center;gap:.5rem;pointer-events:auto;background:rgba(9,6,17,.55);border:1px solid rgba(239,233,221,.3);border-radius:999px;padding:.42rem .85rem;color:var(--bone);font-size:.8rem;letter-spacing:.16em}
+  .menu-lines,.menu-lines::before,.menu-lines::after{display:block;width:16px;height:1px;background:currentColor;position:relative}
+  .menu-lines::before,.menu-lines::after{content:"";position:absolute;left:0}
+  .menu-lines::before{top:-5px}.menu-lines::after{top:5px}
+  .topnav{position:fixed;top:0;left:0;right:0;z-index:-1;order:4;display:flex;flex-direction:column;gap:0;padding:4.4rem 1.5rem 1.4rem;background:rgba(7,5,12,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(201,169,106,.18);transform:translateY(-102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s linear .45s;pointer-events:auto}
+  .topnav a{display:block;padding:.85rem .2rem;font-size:1.02rem;letter-spacing:.2em;border-bottom:1px solid rgba(239,233,221,.07)}
+  .topnav .lang{display:none}
+  body.menu-open .topnav{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+  body.menu-open .topbar{background:rgba(7,5,12,.97)}
+  body.menu-open .menu-btn{border-color:var(--gold-soft);color:var(--gold)}
+}
+@media (prefers-reduced-motion:reduce) and (min-width:769px) and (max-width:1100px){
+  .topnav,body.menu-open .topnav{transition:none}
+}
