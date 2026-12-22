@@ -1080,3 +1080,37 @@ body.subpage .site-footer{background:transparent}
   body.subpage .block{padding-left:1.5rem;padding-right:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){body.subpage{animation:none}}
+
+/* =====================================================================
+   v4.2 关于作者 / 创作灵感 与 2013 PX3 获奖作品（2026-12-22，本地，未部署）
+   仅作用于 studio/ 与 en/studio/ 的新增区块；图片保持原始长宽比，不裁切。
+   ===================================================================== */
+body.subpage #author{scroll-margin-top:5.5rem}
+body.subpage .author-sec + .px3-block{padding-top:0}
+body.subpage .px3-block + #inspires{padding-top:calc(var(--gap)/2)}
+.px3-kicker{color:var(--gold);font-family:var(--ui);font-size:.82rem;letter-spacing:.26em;margin:0 0 1.6rem}
+html[lang="en"] .px3-kicker{font-size:.95rem;letter-spacing:.16em;text-transform:uppercase}
+.px3-works{display:flex;align-items:flex-start;gap:clamp(1.4rem,3vw,2.6rem)}
+.px3-item{margin:0;min-width:0}
+.px3-land{flex:2.237 1 0}
+.px3-port{flex:1 1 0}
+.px3-item img{display:block;width:100%;height:auto;object-fit:contain;background:#0b0714;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.px3-item figcaption{margin-top:.95rem;display:flex;flex-direction:column;gap:.12rem;line-height:1.7}
+.px3-title{color:var(--bone);font-size:1.05rem;letter-spacing:.08em}
+html[lang="en"] .px3-title{font-size:1.25rem;letter-spacing:.02em}
+.px3-award{color:var(--gold);font-size:.9rem;letter-spacing:.04em}
+.px3-credit{color:var(--moss);font-size:.86rem}
+.px3-link{align-self:flex-start;margin-top:.2rem;font-size:.86rem;color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(201,169,106,.45);padding-bottom:.05em}
+.px3-link:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.px3-more{margin:2.2rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;font-size:.92rem}
+.px3-more a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(201,169,106,.45);padding-bottom:.05em}
+.px3-more a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+@media (max-width:768px){
+  body.subpage #author{scroll-margin-top:4.5rem}
+  .px3-kicker{letter-spacing:.16em;margin-bottom:1.2rem}
+  .px3-works{flex-direction:column;align-items:center;gap:2.4rem}
+  .px3-land,.px3-port{flex:none;width:100%}
+  .px3-port{width:min(100%,340px)}
+  .px3-more{margin-top:2rem;gap:.5rem 1.6rem}
+}
+.nw{white-space:nowrap}
