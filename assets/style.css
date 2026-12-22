@@ -1114,3 +1114,15 @@ html[lang="en"] .px3-title{font-size:1.25rem;letter-spacing:.02em}
   .px3-more{margin-top:2rem;gap:.5rem 1.6rem}
 }
 .nw{white-space:nowrap}
+
+/* =====================================================================
+   v4.3 修正（2026-12-22，本地，未部署）：子页展开的手机/汉堡菜单改为不透明底，
+   与首页展开菜单同色 rgba(7,5,12,.97) + blur(18px)。
+   原 ≤768px 规则 body.subpage .js .site-nav.open{…} 中的 .js 加在 <html> 上，
+   是 body 的祖先，选择器匹配不到，所以一直没生效；且 769–1100px 子页同样用汉堡菜单。
+   只在菜单展开（.site-nav.open）时给固定顶栏（含品牌行与菜单，铺满整宽）上底色；
+   收起状态、桌面横排菜单、首页均不受影响。
+   ===================================================================== */
+@media (max-width:1100px){
+  body.subpage .site-header:has(> .site-nav.open){background:rgba(7,5,12,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+}
