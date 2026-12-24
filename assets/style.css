@@ -1116,7 +1116,7 @@ html[lang="en"] .px3-title{font-size:1.25rem;letter-spacing:.02em}
 .nw{white-space:nowrap}
 
 /* =====================================================================
-   v4.3 修正（2026-12-22，本地，未部署）：子页展开的手机/汉堡菜单改为不透明底，
+   v4.3 修正（2026-12-22）：子页展开的手机/汉堡菜单改为不透明底，
    与首页展开菜单同色 rgba(7,5,12,.97) + blur(18px)。
    原 ≤768px 规则 body.subpage .js .site-nav.open{…} 中的 .js 加在 <html> 上，
    是 body 的祖先，选择器匹配不到，所以一直没生效；且 769–1100px 子页同样用汉堡菜单。
@@ -1126,3 +1126,10 @@ html[lang="en"] .px3-title{font-size:1.25rem;letter-spacing:.02em}
 @media (max-width:1100px){
   body.subpage .site-header:has(> .site-nav.open){background:rgba(7,5,12,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 }
+
+/* =====================================================================
+   v4.4 读者导览入口（2026-12-24）：原创 IP 页「相关」列表中的导览项，副标题沿用 .muted
+   ===================================================================== */
+.related-links li.companion-li{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem}
+.related-links .companion-sub{font-size:.88rem;line-height:1.6}
+.companion-cta h2,.companion-cta .btn{overflow-wrap:normal;word-break:keep-all}
