@@ -430,7 +430,7 @@ html:not(.v41-js) .bg,html:not(.v41-js) .char-bgs,html:not(.v41-js) .char-fgs,ht
 .act{scroll-snap-align:none}
 
 /* =====================================================================
-   v4.3 首页顶栏新增「关于作者 / About」（2026-12-22，本地，未部署）
+   v4.3 首页顶栏新增「关于作者 / About」（2026-12-22）
    769–1100px 的首页顶栏改为与子页一致的汉堡菜单：加入第 7 个菜单项后，
    这一段宽度放不下横排菜单（英文首页品牌被挤成两行、中文首页 769px 附近菜单文字被挤断）。
    只复制 ≤768px 里的顶栏规则，不改幕内容布局。
@@ -453,3 +453,13 @@ html:not(.v41-js) .bg,html:not(.v41-js) .char-bgs,html:not(.v41-js) .char-fgs,ht
 @media (prefers-reduced-motion:reduce) and (min-width:769px) and (max-width:1100px){
   .topnav,body.menu-open .topnav{transition:none}
 }
+
+/* =====================================================================
+   v4.4 读者导览入口（2026-12-24）：首页第 3 幕按钮下方的导览链接与副标题
+   ===================================================================== */
+.companion-entry{margin:1.3rem 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
+.companion-entry a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(201,169,106,.45);padding-bottom:.1em;letter-spacing:.1em}
+.companion-entry a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.companion-entry .companion-sub{color:var(--soft);font-size:.86rem;line-height:1.6}
+/* 抽屉「相关」列表桌面为左右两栏，导览项改为上下排列，避免主标签被挤断 */
+.links li.companion-li{flex-direction:column;align-items:flex-start;gap:.15rem}
